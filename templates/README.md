@@ -15,6 +15,10 @@ the model you choose. Its instructions are put together on every wake from:
 | Claude (Anthropic API) | `anthropic` | `ANTHROPIC_API_KEY` | `MODEL`, default `claude-opus-5-5` |
 | ChatGPT models (OpenAI) | `openai` | `OPENAI_API_KEY` | `MODEL` (required) |
 | Grok (xAI) | `xai` | `XAI_API_KEY` | `MODEL` (required) |
+| Gemini (Google) | `gemini` | `GEMINI_API_KEY` | `MODEL` (required) |
+| OpenRouter | `openrouter` | `OPENROUTER_API_KEY` | `MODEL` (required, `vendor/model`) |
+| Ollama (local) | `ollama` | none | `MODEL` (required); `OLLAMA_URL` |
+| LM Studio (local) | `lmstudio` | none | `MODEL` (required); `LMSTUDIO_URL` |
 | Anything with an OpenAI-style `/chat/completions` | `openai-compatible` | `OPENAI_API_KEY` + `OPENAI_BASE_URL` | `MODEL` (required) |
 | No model — checks your setup | `dry-run` | none | — |
 

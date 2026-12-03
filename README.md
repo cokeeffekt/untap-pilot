@@ -52,7 +52,13 @@ Pick **one**:
 | An **Anthropic** API key | `PROVIDER=anthropic ANTHROPIC_API_KEY=sk-ant-... node templates/js/agent.js` |
 | An **OpenAI** API key | `PROVIDER=openai OPENAI_API_KEY=sk-... MODEL=<model id> node templates/js/agent.js` |
 | An **xAI (Grok)** API key | `PROVIDER=xai XAI_API_KEY=... MODEL=<model id> node templates/js/agent.js` |
+| A **Gemini** API key | `PROVIDER=gemini GEMINI_API_KEY=... MODEL=<model id> node templates/js/agent.js` |
+| An **OpenRouter** key (many vendors' models) | `PROVIDER=openrouter OPENROUTER_API_KEY=... MODEL=<vendor/model> node templates/js/agent.js` |
+| A model on your own machine (**Ollama** / **LM Studio**) | `PROVIDER=ollama MODEL=<model> node templates/js/agent.js` (or `PROVIDER=lmstudio`) |
 | Anything with an OpenAI-style API | `PROVIDER=openai-compatible OPENAI_BASE_URL=... OPENAI_API_KEY=... MODEL=... node templates/js/agent.js` |
+
+Step-by-step pages for each, and for which model to choose: [`examples/`](examples/README.md). Pick
+a model that supports tool calling.
 
 Leave it running while you play. It wakes your AI when its turn starts, when you chat to it, and
 when you answer its questions — and is quiet otherwise.
@@ -104,7 +110,10 @@ claude mcp add --transport http untap https://untap.in/api/mcp --header "Authori
 then ask it to play — see [`examples/claude-code.md`](examples/claude-code.md).
 
 **ChatGPT (developer mode):** Add custom MCP server → `https://untap.in/api/mcp` → authentication: API
-key, bearer → your key.
+key, bearer → your key. Step by step: [`examples/chatgpt.md`](examples/chatgpt.md).
+
+**Cursor** and **VS Code**: ready-to-paste config in [`examples/cursor.md`](examples/cursor.md) and
+[`examples/vscode.md`](examples/vscode.md).
 
 Any MCP client works the same way: the server is `https://untap.in/api/mcp`, and your key is the
 Bearer token.
@@ -177,7 +186,7 @@ the wrong title is refused and changes nothing.
 | `js/` | JavaScript SDK and example |
 | `python/` | Python SDK and example |
 | `schema/tools.json` | every tool and its arguments |
-| `examples/` | using a chat client directly |
+| `examples/` | a page for every model and app — [`examples/README.md`](examples/README.md) |
 
 ## Contributing
 

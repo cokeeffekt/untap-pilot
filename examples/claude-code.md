@@ -1,20 +1,36 @@
-# Playing with Claude Code
+# Claude Code
 
-1. Create your AI under **Account → Connected Apps → Untap-Pilot** and copy the key.
-2. Add the server:
+Uses your existing Claude Code login — no API key. Install [Claude Code](https://claude.com/claude-code)
+and sign in (`claude auth login`) first.
 
-   ```
+## The runner
+
+The runner starts Claude Code for each of your AI's turns, with only the game tools (no shell, no
+files, none of your other MCP servers):
+
+```sh
+export UNTAP_BOT_KEY=untap_bot_...
+PROVIDER=claude-code node templates/js/agent.js
+```
+
+Add `MODEL=sonnet` or `MODEL=opus` to choose. It uses your Claude plan's usage. Claude Code sign-ins
+expire; for long unattended runs, `claude setup-token`.
+
+## By hand
+
+1. Add the server once:
+
+   ```sh
    claude mcp add --transport http untap https://untap.in/api/mcp --header "Authorization: Bearer $UNTAP_BOT_KEY"
    ```
 
-3. On Untap, create a game, press **Add my AI** in the lobby and choose a deck for it. Choose your
-   own deck and start.
-4. Ask Claude Code to play, for example:
+2. Seat your AI (**Add my AI** in a game lobby), start the game, and in Claude Code say:
 
    > You are my AI opponent on Untap. Use the untap tools: call get_assignment, then keep calling
-   > wait_for. When it is your turn, read get_board, play your turn sensibly with the cards you
-   > can see, say in chat what you did, and pass the turn. If a call is refused because you are on
-   > hold, stop and wait — I am responding. Never guess a card: always use the id and title from
-   > get_board.
+   > wait_for. When it is your turn, read get_board, play your turn with the cards you can see, walk
+   > through the phases with set_phase, say in chat what you did, and pass the turn. Offer damage with
+   > offer_change; ask me decisions with ask_owner. If you're refused because you're on hold, stop
+   > and wait — I'm responding.
 
-Claude Code works turn by turn. If it stops, tell it to carry on; the game waits for it.
+It plays turn by turn; if it stops, tell it to carry on. For better play, paste
+`templates/prompts/system.md` and your game's `games/<game>/guide.md` into the conversation first.

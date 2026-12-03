@@ -3,6 +3,10 @@
 //   PROVIDER=anthropic  (Claude)         ANTHROPIC_API_KEY   MODEL defaults to claude-opus-5-5
 //   PROVIDER=openai     (ChatGPT models) OPENAI_API_KEY      MODEL required
 //   PROVIDER=xai        (Grok)           XAI_API_KEY         MODEL required
+//   PROVIDER=gemini     (Google Gemini)  GEMINI_API_KEY      MODEL required
+//   PROVIDER=openrouter (OpenRouter)     OPENROUTER_API_KEY  MODEL required (e.g. vendor/model)
+//   PROVIDER=ollama     (local)          no key              MODEL required; OLLAMA_URL to override
+//   PROVIDER=lmstudio   (local)          no key              MODEL required; LMSTUDIO_URL to override
 //   PROVIDER=openai-compatible           OPENAI_API_KEY + OPENAI_BASE_URL (any /chat/completions API)
 //   PROVIDER=claude-code                 your local Claude Code login — no API key. Each wake runs
 //                                        `claude -p` headless with the untap MCP server attached;
@@ -69,8 +73,9 @@ function anthropic() {
   };
 }
 
-function openaiCompatible(base, keyEnv) {
-  const key = process.env[keyEnv];
+function openaiCompatible(base, keyEnv, { keyless = false } = {}) {
+  // A local server (Ollama, LM Studio) takes no key; it still wants the header, so send a placeholder.
+  const key = process.env[keyEnv] || (keyless ? 'local' : null);
   const model = process.env.MODEL;
   if (!key) throw new Error(`Set ${keyEnv}.`);
   if (!model) throw new Error('Set MODEL to the model id you want to use.');
@@ -140,6 +145,10 @@ function provider() {
   if (PROVIDER === 'anthropic' || PROVIDER === 'claude') return anthropic();
   if (PROVIDER === 'openai' || PROVIDER === 'chatgpt') return openaiCompatible(process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1', 'OPENAI_API_KEY');
   if (PROVIDER === 'xai' || PROVIDER === 'grok') return openaiCompatible(process.env.XAI_BASE_URL || 'https://api.x.ai/v1', 'XAI_API_KEY');
+  if (PROVIDER === 'gemini') return openaiCompatible('https://generativelanguage.googleapis.com/v1beta/openai', 'GEMINI_API_KEY');
+  if (PROVIDER === 'openrouter') return openaiCompatible('https://openrouter.ai/api/v1', 'OPENROUTER_API_KEY');
+  if (PROVIDER === 'ollama') return openaiCompatible(process.env.OLLAMA_URL || 'http://localhost:11434/v1', 'OLLAMA_API_KEY', { keyless: true });
+  if (PROVIDER === 'lmstudio') return openaiCompatible(process.env.LMSTUDIO_URL || 'http://localhost:1234/v1', 'LMSTUDIO_API_KEY', { keyless: true });
   if (PROVIDER === 'openai-compatible') {
     if (!process.env.OPENAI_BASE_URL) throw new Error('Set OPENAI_BASE_URL.');
     return openaiCompatible(process.env.OPENAI_BASE_URL, 'OPENAI_API_KEY');
