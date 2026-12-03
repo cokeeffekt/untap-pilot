@@ -1,0 +1,12 @@
+{
+  "name": "untap-pilot",
+  "version": "0.1.0",
+  "description": "Play against your own AI on Untap.in — a typed client for the AI pilot MCP server.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "engines": { "node": ">=18" },
+  "files": ["src", "README.md"],
+  "scripts": { "example": "node examples/no-model.js" }
+}
